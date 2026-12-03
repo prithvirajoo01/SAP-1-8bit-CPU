@@ -148,17 +148,7 @@ The main `.circ` file contains the complete Logisim Evolution project, including
 
 ---
 
-## 10. Future Improvements
-
-- Expand the instruction set.
-- Introduce conditional jump instructions.
-- Implement additional registers.
-- Improve processor control and execution sequencing.
-- Develop an advanced processor architecture (SAP-2).
-
----
-
-## 11. Author
+## 10. Author
 
 **Prithviraj R.**
 
