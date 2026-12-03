@@ -1,40 +1,65 @@
 # SAP-1 | Custom 8-bit CPU Architecture
 
-**A custom-designed 8-bit processor built from digital logic components using Logisim Evolution.**
+**Design and implementation of a custom 8-bit processor using digital logic components in Logisim Evolution.**
 
-[![Logisim Evolution](https://img.shields.io/badge/Simulator-Logisim%20Evolution-blue)](https://github.com/logisim-evolution/logisim-evolution)
+![Simulator](https://img.shields.io/badge/Simulator-Logisim%20Evolution-blue)
 ![Architecture](https://img.shields.io/badge/Architecture-8--bit-orange)
+![RAM](https://img.shields.io/badge/RAM-16%20%C3%97%208%20bits-green)
 ![Status](https://img.shields.io/badge/Status-Implemented-success)
 
 ---
 
-## Overview
+## 1. Project Overview
 
-SAP-1 (Simple-As-Possible) is an 8-bit CPU architecture designed and simulated from the ground up using Logisim Evolution.
+SAP-1 (Simple-As-Possible) is a custom-designed 8-bit CPU architecture developed and simulated using Logisim Evolution.
 
-The project explores fundamental computer architecture concepts, including instruction execution, memory addressing, register operations, arithmetic and logical processing, and control signal generation.
+The project focuses on understanding the internal working of a processor by designing and integrating fundamental digital components such as registers, RAM, an Arithmetic Logic Unit (ALU), a Program Counter, and a Control Unit.
 
-The objective was to understand how individual digital logic components can be integrated to construct a functional processor.
+The processor implements a custom Instruction Set Architecture (ISA) and supports memory operations, register transfers, arithmetic operations, and logical operations.
 
-## Architecture
+The primary objective is to understand how individual digital logic circuits work together to form a functional CPU.
 
-![SAP-1 CPU Architecture](images/architecture.png)
+---
 
-*Complete processor architecture implemented in Logisim Evolution.*
+## 2. CPU Architecture
 
-## Specifications
+### Complete Processor Architecture
+
+![SAP-1 Main Architecture](images/MAIN.png)
+
+The complete processor integrates the datapath, memory, registers, ALU, and control unit into a single architecture.
+
+### Arithmetic Logic Unit (ALU)
+
+![SAP-1 ALU Design](images/ALU.png)
+
+The ALU performs arithmetic and bitwise logical operations on the processor operands.
+
+### Control Unit
+
+![SAP-1 Control Unit](images/CONTROL_UNIT.png)
+
+The Control Unit generates the necessary control signals to coordinate register transfers, memory operations, and ALU execution.
+
+---
+
+## 3. Technical Specifications
 
 | Specification | Implementation |
 |---|---|
-| Architecture | 8-bit |
-| RAM Capacity | 16 × 8 bits |
+| CPU Architecture | 8-bit |
 | Instruction Width | 8 bits |
-| Simulator | Logisim Evolution 5.0.0 |
-| Design Type | Custom CPU architecture |
+| RAM Organization | 16 × 8 bits |
+| RAM Capacity | 16 bytes |
+| Design Platform | Logisim Evolution |
+| Simulator Version | 5.0.0 |
+| ISA | Custom-designed |
 
-## Core Components
+---
 
-| Component | Function |
+## 4. Core Components
+
+| Component | Description |
 |---|---|
 | Program Counter (PC) | Maintains the instruction address |
 | RAM | Stores instructions and data |
@@ -45,60 +70,95 @@ The objective was to understand how individual digital logic components can be i
 | Control Unit | Generates processor control signals |
 | Output Register | Holds the processor output |
 
-## Instruction Set Architecture (ISA)
+---
 
-The processor uses a custom instruction set designed for its 8-bit instruction format.
+## 5. Instruction Set Architecture (ISA)
 
-Supported instruction categories include:
+The processor uses a custom 8-bit instruction format.
 
-- Load operations (LDA)
-- Store operations (STR)
-- Reset operation (RST)
-- Arithmetic operations
-- Logical operations
+The instruction set supports the following categories:
 
-*Detailed opcode mapping will be documented here.*
+- **LDA:** Load data into processor registers.
+- **STR:** Store register data into memory.
+- **RST:** Reset operation.
+- **Arithmetic instructions:** Perform mathematical operations.
+- **Logical instructions:** Perform bitwise operations.
 
-## Arithmetic Logic Unit (ALU)
+The opcode mapping and instruction encoding are part of the custom ISA design.
 
-The ALU implements arithmetic and logical operations, including:
+---
 
-- Addition
-- Subtraction
-- AND
-- OR
-- NOT
-- XOR
+## 6. Arithmetic Logic Unit
 
-## Instruction Execution
+The ALU supports the following operations:
 
-The processor integrates memory, registers, the ALU, and the control unit to perform instruction execution.
-
-The control unit coordinates the required data transfers and operations through control signals.
-
-## Project Files
-
-| File | Description |
+| Operation | Function |
 |---|---|
-| `SAP(1).circ` | Complete SAP-1 CPU design |
+| ADD | Addition |
+| SUB | Subtraction |
+| AND | Bitwise AND |
+| OR | Bitwise OR |
+| NOT | Bitwise NOT |
+| XOR | Bitwise XOR |
 
-The main Logisim project contains the processor architecture and its integrated subcircuits.
+The ALU is designed using individual digital logic circuits and integrated into the main processor architecture.
 
-## Tools & Technologies
+---
+
+## 7. Processor Operation
+
+The Control Unit coordinates the processor's internal operations through control signals.
+
+The main operations include:
+
+1. Instruction retrieval from memory.
+2. Instruction handling through the Instruction Register.
+3. Register and memory data transfers.
+4. ALU operation selection.
+5. Result storage and output.
+
+---
+
+## 8. Project Structure
+
+```text
+SAP-1-8bit-CPU/
+│
+├── SAP(1).circ
+├── README.md
+├── LICENSE
+│
+└── images/
+    ├── architecture.png
+    ├── alu.png
+    └── control-unit.png
+```
+
+The main `.circ` file contains the complete Logisim Evolution project, including its integrated subcircuits.
+
+---
+
+## 9. Tools and Technologies
 
 - Logisim Evolution 5.0.0
 - Digital Logic Design
 - Computer Architecture
 - Custom ISA Design
+- Combinational and Sequential Logic
 
-## Future Improvements
+---
 
-- Expand the instruction set
-- Introduce conditional jump instructions
-- Implement additional registers
-- Develop a more advanced processor architecture (SAP-2)
+## 10. Future Improvements
 
-## Author
+- Expand the instruction set.
+- Introduce conditional jump instructions.
+- Implement additional registers.
+- Improve processor control and execution sequencing.
+- Develop an advanced processor architecture (SAP-2).
+
+---
+
+## 11. Author
 
 **Prithviraj R.**
 
@@ -107,4 +167,4 @@ The main Logisim project contains the processor architecture and its integrated 
 
 ---
 
-*Designed, implemented, and simulated as a computer architecture learning project.*
+*Designed and implemented as a computer architecture and digital system design project.*
